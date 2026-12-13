@@ -8,10 +8,10 @@ We welcome contributions to MyFit! Whether it's reporting an issue, improving do
 
 Make sure you have the following tools installed:
 
-- **Node.js** (v20.16.0 or higher)
-- **npm**
+- **Node.js** (22.x)
+- **pnpm 10.33.1**
 - **TypeScript**
-- **Docker** (if applicable, for local CockroachDB setup)
+- **Docker** (if applicable, for local PostgreSQL setup)
 
 ### Setup Instructions
 
@@ -23,20 +23,20 @@ Make sure you have the following tools installed:
    ```
 3. Install dependencies:
    ```bash
-   npm ci
+   pnpm install --frozen-lockfile
    ```
-4. Set up your environment variables. Copy `.env.example` to `.env` and configure the necessary values.
+4. Set up your environment variables. Copy `sample.env` to `.env` and configure the necessary values.
 
 5. Start the development server:
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
 ### Code Structure
 
 - **Frontend**: The app is built with SvelteKit
 - **Backend**: API calls are handled using tRPC
-- **Database**: Prisma with CockroachDB as the provider
+- **Database**: Prisma with PostgreSQL as the provider
 - **Testing**: Playwright is used for end-to-end testing
 
 ## How to Contribute
@@ -46,7 +46,7 @@ Make sure you have the following tools installed:
 If you don't wish to setup Google/GitHub OAuth, you can create a test account by running the following command:
 
 ```bash
-npx tsx src/lib/utils/userCreation.ts
+pnpm exec tsx src/lib/utils/userCreation.ts
 ```
 
 This will create a user, and output the userId and sessionToken in the console. You can use these credentials to log in to the application.
@@ -98,7 +98,7 @@ If you find a bug or have a feature request, please check the [existing issues](
 Run the tests to ensure your changes don't break anything:
 
 ```bash
-npm run test
+pnpm run test
 ```
 
 ### Creating New Tests
@@ -108,7 +108,7 @@ Follow these steps to create new tests using Playwright:
 1. Install Playwright if you haven't already:
 
    ```bash
-   npx install playwright
+   pnpm exec playwright install
    ```
 
 2. In your development environment, log in with any account.
@@ -139,7 +139,7 @@ Follow these steps to create new tests using Playwright:
 5. Generate your test code using Playwright by running:
 
    ```bash
-   npx playwright codegen localhost:5173 --load-storage=auth.json
+   pnpm exec playwright codegen localhost:5173 --load-storage=auth.json
    ```
 
 This will launch a browser instance with your stored session, allowing you to record new test interactions.

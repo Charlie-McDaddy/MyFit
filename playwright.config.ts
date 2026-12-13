@@ -1,10 +1,14 @@
+import { randomUUID } from 'node:crypto';
 import { devices, type PlaywrightTestConfig } from '@playwright/test';
+
+process.env.TEST_EMAIL = `test-user-${randomUUID()}@myfit.com`;
 
 const config: PlaywrightTestConfig = {
 	webServer: {
 		command: 'pnpm build && pnpm preview',
 		port: 4173,
-		reuseExistingServer: !process.env.CI
+		env: { ALLOWED_EMAILS: process.env.TEST_EMAIL },
+		reuseExistingServer: false
 	},
 	testDir: 'tests',
 	testMatch: /(.+\.)?(test|spec)\.[jt]s/,

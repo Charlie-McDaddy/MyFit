@@ -1,12 +1,11 @@
 <script lang="ts">
-	import type { HomePageCounts } from '../../+page.server';
+	import type { Session } from '@auth/sveltekit';
 	import ActionButtons from './ActionButtons.svelte';
 	import CarouselComponent from './CarouselComponent.svelte';
 	import Faq from './FAQ.svelte';
 	import Features from './Features.svelte';
-	import StatsComponent from './StatsComponent.svelte';
 
-	let counts: HomePageCounts = $props();
+	let { session }: { session: Session | null } = $props();
 </script>
 
 <div class="flex flex-col justify-evenly gap-6 px-4">
@@ -17,8 +16,7 @@
 		With automatic progression, detailed statistics, and highly customizable features
 	</span>
 	<CarouselComponent />
-	<StatsComponent {...counts} />
-	<ActionButtons {...counts} />
+	<ActionButtons {session} />
 	<Features />
 	<Faq />
 </div>

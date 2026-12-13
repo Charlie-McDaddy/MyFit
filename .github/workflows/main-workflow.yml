@@ -30,22 +30,23 @@ jobs:
       MONGODB_URI: ${{ secrets.MONGODB_URI }}
     runs-on: ubuntu-24.04 # Playwright doesn't support ubuntu-latest (26.04) yet
     services:
-      cockroach_db:
-        image: cockroachdb/cockroach:v24.2.1
+      postgres:
+        image: postgres:16
         env:
-          COCKROACH_ARGS: 'start-single-node --insecure'
+          POSTGRES_PASSWORD: test
         ports:
-          - 26257:26257
+          - 5432:5432
 
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-environment
 
       - name: Set DATABASE_URL
-        run: echo "DATABASE_URL=postgresql://root@localhost:26257/defaultdb?sslmode=disable" >> $GITHUB_ENV
+        run: echo "DATABASE_URL=postgresql://postgres:test@localhost:5432/postgres?sslmode=disable" >> $GITHUB_ENV
+      - run: echo "DIRECT_URL=$DATABASE_URL" >> $GITHUB_ENV
 
       - name: Initialize database schema
-        run: pnpm exec prisma db push
+        run: pnpm exec prisma migrate deploy
 
       - name: Generate AUTH_SECRET
         run: echo "AUTH_SECRET=$(openssl rand -base64 33)" >> $GITHUB_ENV

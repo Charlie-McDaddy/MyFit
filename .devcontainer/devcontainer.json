@@ -7,10 +7,10 @@
 	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	"forwardPorts": [26257],
+	"forwardPorts": [5432],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "npm i && npx playwright install --with-deps && npx prisma migrate dev",
+	"postCreateCommand": "pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps && pnpm exec prisma migrate deploy",
 
 	// Configure tool-specific properties.
 	"customizations": {
@@ -31,6 +31,7 @@
 
 	// Environment variables
 	"containerEnv": {
-		"DATABASE_URL": "postgresql://root@127.0.0.1:26257/myfit_v3?sslmode=disable"
+		"DATABASE_URL": "postgresql://postgres:test@127.0.0.1:5432/postgres?sslmode=disable",
+		"DIRECT_URL": "postgresql://postgres:test@127.0.0.1:5432/postgres?sslmode=disable"
 	}
 }

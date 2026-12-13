@@ -1,13 +1,12 @@
 <script lang="ts">
 	import { ScrollArea } from '$lib/components/ui/scroll-area';
-	import type { HomePageCounts } from '../../+page.server';
+	import type { Session } from '@auth/sveltekit';
 	import ActionButtons from './ActionButtons.svelte';
 	import CarouselComponent from './CarouselComponent.svelte';
 	import Faq from './FAQ.svelte';
 	import Features from './Features.svelte';
-	import StatsComponent from './StatsComponent.svelte';
 
-	let counts: HomePageCounts = $props();
+	let { session }: { session: Session | null } = $props();
 </script>
 
 <ScrollArea>
@@ -21,8 +20,7 @@
 			</span>
 		</div>
 		<CarouselComponent />
-		<StatsComponent {...counts} />
-		<ActionButtons {...counts} />
+		<div class="col-span-2"><ActionButtons {session} /></div>
 		<Features />
 		<Faq class="col-span-2" />
 	</div>

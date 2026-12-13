@@ -16,7 +16,7 @@ async function globalSetup(config: FullConfig) {
 		sessionToken: randomUUID()
 	}));
 
-	testUsersData.forEach(async ({ userId, sessionToken }) => {
+	for (const { userId, sessionToken } of testUsersData) {
 		await prisma.session.create({
 			data: {
 				sessionToken,
@@ -24,13 +24,13 @@ async function globalSetup(config: FullConfig) {
 				user: {
 					create: {
 						id: userId,
-						email: `test-user-${userId}@myfit.com`,
+						email: process.env.TEST_EMAIL!,
 						emailVerified: null
 					}
 				}
 			}
 		});
-	});
+	}
 	process.env.TEST_USERS_DATA = JSON.stringify(testUsersData);
 }
 
